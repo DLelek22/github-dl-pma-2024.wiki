@@ -11,15 +11,15 @@ Nezávisí na připojení k internetu a data jsou rychle přístupná.
 Základní kód
 
 
-`// Uložení hodnoty`
-`val sharedPref = context.getSharedPreferences("MojePrefs", Context.MODE_PRIVATE)`
-`with (sharedPref.edit()) {`
-    `putString("klíč", "hodnota")`
-    `apply()`
-`}`
+```// Uložení hodnoty```
+```val sharedPref = context.getSharedPreferences("MojePrefs", Context.MODE_PRIVATE)```
+```with (sharedPref.edit()) {```
+    ```putString("klíč", "hodnota")```
+    ```apply()```
+```}```
 
-`// Načtení hodnoty`
-`val hodnota = sharedPref.getString("klíč", "výchozí hodnota")`
+```// Načtení hodnoty```
+```val hodnota = sharedPref.getString("klíč", "výchozí hodnota")```
 2. DataStore
 DataStore je modernější náhrada za Shared Preferences, která nabízí bezpečnější a spolehlivější způsob ukládání klíč-hodnota dat. DataStore využívá Kotlin Coroutines a Flow, což umožňuje asynchronní a reaktivní přístup k datům.
 
