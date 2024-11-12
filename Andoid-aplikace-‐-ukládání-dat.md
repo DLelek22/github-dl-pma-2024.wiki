@@ -9,11 +9,11 @@ Vhodné pro ukládání jednoduchých dat (jako boolean, int, float, String).
 Data jsou trvale uložena, dokud nejsou explicitně smazána.
 Nezávisí na připojení k internetu a data jsou rychle přístupná.
 Základní kód:
-
+```
 // Inicializace DataStore
 val dataStore: DataStore<Preferences> = context.createDataStore(name = "moje_datastore")
 
-```// Uložení hodnoty
+// Uložení hodnoty
 suspend fun ulozHodnotu(hodnota: String) {
     dataStore.edit { preferences ->
         preferences[stringPreferencesKey("klíč")] = hodnota
@@ -24,7 +24,8 @@ suspend fun ulozHodnotu(hodnota: String) {
 val hodnotaFlow: Flow<String?> = dataStore.data
     .map { preferences ->
         preferences[stringPreferencesKey("klíč")]
-    }```
+    }
+```
 
 
 2. DataStore
