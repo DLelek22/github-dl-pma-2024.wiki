@@ -8,10 +8,13 @@ Shared Preferences je jednoduchý způsob, jak ukládat malá množství dat ve 
 * Vhodné pro ukládání jednoduchých dat (jako boolean, int, float, String).
 * Data jsou trvale uložena, dokud nejsou explicitně smazána.
 * Nezávisí na připojení k internetu a data jsou rychle přístupná.
-### Základní kód pro Share Preferences:
-Uložení hodnoty:
+### Základní kód pro Share Preferences
+Inicializace:
 ```
 val sharedPref = context.getSharedPreferences("MojePrefs", Context.MODE_PRIVATE)
+```
+Uložení hodnoty:
+```
 with (sharedPref.edit()) {
     putString("klíč", "hodnota")
     apply()
@@ -22,7 +25,6 @@ Načtení hodnoty
 val hodnota = sharedPref.getString("klíč", "výchozí hodnota")
 ```
 
-
 ## 2. DataStore
 DataStore je modernější náhrada za Shared Preferences, která nabízí bezpečnější a spolehlivější způsob ukládání klíč-hodnota dat. DataStore využívá Kotlin Coroutines a Flow, což umožňuje asynchronní a reaktivní přístup k datům.
 
@@ -30,19 +32,22 @@ DataStore je modernější náhrada za Shared Preferences, která nabízí bezpe
 * Vhodné pro ukládání strukturovanějších dat, větších než Shared Preferences.
 * Podporuje asynchronní zápis a čtení, což přispívá k lepší odezvě aplikace.
 * Dvě varianty: Preferences DataStore (pro klíč-hodnota páry) a Proto DataStore (pro strukturovaná data).
-### Základní kód pro DataStore:
-```
-// Inicializace DataStore
-val dataStore: DataStore<Preferences> = context.createDataStore(name = "moje_datastore")
+### Základní kód pro DataStore
 
-// Uložení hodnoty
+Inicializace DataStore:
+```
+val dataStore: DataStore<Preferences> = context.createDataStore(name = "moje_datastore")
+```
+Uložení hodnoty:
+```
 suspend fun ulozHodnotu(hodnota: String) {
     dataStore.edit { preferences ->
         preferences[stringPreferencesKey("klíč")] = hodnota
     }
 }
-
-// Načtení hodnoty
+```
+Načtení hodnoty:
+```
 val hodnotaFlow: Flow<String?> = dataStore.data
     .map { preferences ->
         preferences[stringPreferencesKey("klíč")]
