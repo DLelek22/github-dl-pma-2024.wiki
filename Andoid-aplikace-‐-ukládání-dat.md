@@ -8,16 +8,17 @@ Shared Preferences je jednoduchý způsob, jak ukládat malá množství dat ve 
 * Vhodné pro ukládání jednoduchých dat (jako boolean, int, float, String).
 * Data jsou trvale uložena, dokud nejsou explicitně smazána.
 * Nezávisí na připojení k internetu a data jsou rychle přístupná.
-Základní kód:
+### Základní kód pro Share Preferences:
+Uložení hodnoty:
 ```
-// Uložení hodnoty
 val sharedPref = context.getSharedPreferences("MojePrefs", Context.MODE_PRIVATE)
 with (sharedPref.edit()) {
     putString("klíč", "hodnota")
     apply()
 }
-
-// Načtení hodnoty
+```
+Načtení hodnoty
+```
 val hodnota = sharedPref.getString("klíč", "výchozí hodnota")
 ```
 
@@ -29,7 +30,7 @@ DataStore je modernější náhrada za Shared Preferences, která nabízí bezpe
 * Vhodné pro ukládání strukturovanějších dat, větších než Shared Preferences.
 * Podporuje asynchronní zápis a čtení, což přispívá k lepší odezvě aplikace.
 * Dvě varianty: Preferences DataStore (pro klíč-hodnota páry) a Proto DataStore (pro strukturovaná data).
-Základní kód pro Preferences DataStore:
+### Základní kód pro DataStore:
 ```
 // Inicializace DataStore
 val dataStore: DataStore<Preferences> = context.createDataStore(name = "moje_datastore")
