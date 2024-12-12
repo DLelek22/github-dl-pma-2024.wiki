@@ -1,19 +1,20 @@
 # Založení a příprava projektu
-Aplikace bude využívat Linear Layout. Byl proto založen projekt Empty Views Activity.
 
-## Úprava souboru _build.gradle.kts_ a příprava pro binding
-V _build.gradle.kts_ je nutné změnit `compileSdk` na nejnovější verzi, pro správné fungování aplikace:
-```
+Tato stránka popisuje, jak připravit projekt s využitím **Linear Layout** v Android Studiu a nastavit binding pro snadnější práci s layouty.
+
+---
+
+## 1. Vytvoření projektu
+
+Začněte vytvořením nového projektu v Android Studiu s šablonou **Empty Views Activity**.
+
+---
+
+## 2. Úprava souboru `build.gradle.kts`
+
+### 2.1 Nastavení `compileSdk`
+
+Pro správné fungování aplikace změňte hodnotu `compileSdk` na nejnovější dostupnou verzi. Aktuálně je to verze **35**. Otevřete soubor `build.gradle.kts` a upravte část:
+
+```kotlin
 compileSdk = 35
-```
-### Příprava projektu pro Binding
-V _build.gradle.kts_ pod `android {...}` se přidá následující kód:
-```
-buildFeatures {
-        viewBinding = true
-    }
-```
-V _MainActivity.kt_ přidáme následující příkazy:
-```
-import com.example.myapp016avanocniappka.databinding.ActivityMainBinding
-```
