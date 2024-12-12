@@ -39,3 +39,5 @@ import com.example.myapp016avanocniappka.databinding.ActivityMainBinding
 Tento import umožní přístup k automaticky generované třídě `ActivityMainBinding`, která odpovídá layoutu `activity_main.xml`.
 
 # Připravení layoutu a vzhledu apliakce
+
+# Logika aplikace
