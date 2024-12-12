@@ -6,7 +6,7 @@ Tato stránka popisuje, jak připravit projekt s využitím **Linear Layout** v 
 
 ## 1. Vytvoření projektu
 
-Začněte vytvořením nového projektu v Android Studiu s šablonou **Empty Views Activity**.
+Začněte vytvořením nového projektu v Android Studiu se šablonou **Empty Views Activity**.
 
 ---
 
