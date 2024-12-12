@@ -19,4 +19,3 @@ Pro správné fungování aplikace změňte hodnotu `compileSdk` na nejnovějš�
 ```kotlin
 compileSdk = 35
 
-### 
