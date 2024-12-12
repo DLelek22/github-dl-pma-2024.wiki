@@ -28,7 +28,9 @@ buildFeatures {
 }
 ```
 Tím povolíte funkci View Binding, která usnadní práci s uživatelským rozhraním.
+
 ---
+
 ## 3. Nastavení bindingu v `MainActivity.kt`
 Do souboru `MainActivity.kt` přidejte následující import:
 ```
