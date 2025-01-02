@@ -54,6 +54,7 @@ setContentView(binding.root)
 # 2 Připravení layoutu a vzhledu apliakce
 ## 2.1 Příprava hlavního layoutu `activity_main.xml`
 ### 2.1.1 Obecné nastavení layoutu
+Zde je nastaveno, aby se všechny bloky zarovnávaly pod sebe a byly uprostřed.
 ```
 android:orientation="vertical"
 android:gravity="center"
@@ -61,7 +62,7 @@ android:padding="16dp"
 android:background="@color/background_color"
 ```
 ### 2.1.2 Struktura layoutu
-Vzhledem k tomu, že aplikace obsahuje pouze 4 řádky textu, je 4x přidán TextView. V kapitole 2.1.1 je nastaveno, aby se všechny bloky zarovnávaly pod sebe a byly uprostřed.
+Vzhledem k tomu, že aplikace obsahuje pouze 4 řádky textu, je 4x přidán TextView. Řazení je vyřešeno v kapitole 2.1.1.
 ```
     <!-- Text pro Vánoční odpočet -->
     <TextView
