@@ -1,6 +1,6 @@
 # Založení a příprava projektu
 
-Tato stránka popisuje, jak připravit projekt s využitím **Linear Layout** v Android Studiu a nastavit binding pro snadnější práci s layouty.
+Tato kapitola popisuje, jak připravit projekt s využitím **Linear Layout** v Android Studiu a nastavit binding pro snadnější práci s layouty.
 
 ---
 
