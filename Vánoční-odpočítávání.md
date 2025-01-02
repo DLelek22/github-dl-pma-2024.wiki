@@ -38,6 +38,16 @@ import com.example.myapp016avanocniappka.databinding.ActivityMainBinding
 ```
 Tento import umožní přístup k automaticky generované třídě `ActivityMainBinding`, která odpovídá layoutu `activity_main.xml`.
 
+Do třídy `class MainActivity : AppCompatActivity()` přidejte následující proměnnou pro binding:
+```
+private lateinit var binding: ActivityMainBinding
+```
+Do funkce `override fun onCreate(savedInstanceState: Bundle?)` přidejte následující část kódu pro nastavení view bindingu:
+```
+binding = ActivityMainBinding.inflate(layoutInflater)
+setContentView(binding.root)
+```
+
 # Připravení layoutu a vzhledu apliakce
 
 # Logika aplikace
