@@ -1,3 +1,6 @@
+# Funkce aplikace
+Aplikace velmi jednoduše zobrazuje odpočet do Vánoc a Nového roku. V následujících kapitolách je popsán postup, jak aplikaci vytvořit.
+
 # 1 Založení a příprava projektu
 
 Tato kapitola popisuje, jak připravit projekt s využitím **Linear Layout** v Android Studiu a nastavit binding pro snadnější práci s layouty.
