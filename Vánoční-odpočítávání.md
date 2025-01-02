@@ -190,7 +190,7 @@ Přidané barvy:
 ```
 Pro přidání ikony vytvořte v drawable nový .xml soubor, nazvěte ho `ic_christmas_tree` a vložte do něj následující kód:
 ```
-<?xml version="1.0" encoding="utf-8"?>
+    <?xml version="1.0" encoding="utf-8"?>
     <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="200dp"
     android:height="300dp"
@@ -274,7 +274,7 @@ startCountdown()
 ```
 Funkce pro aktualizaci čítání:
 ```
-private fun updateCountdowns() {
+        private fun updateCountdowns() {
         // Aktuální datum a čas
         val currentTime = Calendar.getInstance()
 
