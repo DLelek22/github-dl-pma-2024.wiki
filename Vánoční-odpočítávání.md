@@ -268,6 +268,10 @@ Funkce pro započtení počítání:
         )
     }
 ```
+Ve funkci `override fun onCreate(savedInstanceState: Bundle?)` zavolat funkci pro započtení čítání:
+```
+startCountdown()
+```
 Funkce pro aktualizaci čítání:
 ```
 private fun updateCountdowns() {
