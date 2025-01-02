@@ -19,7 +19,7 @@ Začněte vytvořením nového projektu v Android Studiu se šablonou **Empty Vi
 
 Pro správné fungování aplikace změňte hodnotu `compileSdk` na nejnovější dostupnou verzi. Aktuálně je to verze **35**. Otevřete soubor `build.gradle.kts` a upravte část:
 
-```kotlin
+```
 compileSdk = 35
 ```
 
