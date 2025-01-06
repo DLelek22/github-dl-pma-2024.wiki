@@ -30,12 +30,14 @@ Do funkce `override fun onCreate(savedInstanceState: Bundle?)` přidejte násled
 binding = ActivityMainBinding.inflate(layoutInflater)
 setContentView(binding.root)
 ```
+
 ### 1.2.4 Změna verze kotlinu v `libs.versions.toml`
 Pro správné fungování je nutné změnit verzi kotlinu na verzi 2.0.21, provede se tak v souboru `libs.versions.toml` a změní aby kotlin měl následující verzi:
 ```
 kotlin = "2.0.21"
 ```
-### Úprava souboru `build.gradle.kts` na úrovni apliakce
+
+### 1.4.5 Úprava souboru `build.gradle.kts` na úrovni apliakce
 V sekci `plugins{...}` přidat následující:
 ```
 id("com.google.devtools.ksp")
@@ -61,9 +63,108 @@ Nakonec je potřeba přidat pár řádků kódu do `dependencies {...}`:
     implementation("androidx.room:room-ktx:$room_version")
 ```
 
+### 1.4.6 Úprava souboru `build.gradle.kts` na úrovni projektu
+Zde je potřeba přidat pouze 1 řádek a to následující:
+```
+id("com.google.devtools.ksp") version "2.0.21-1.0.27" apply false
+```
 
+# 2 Návrh uživatelského rozhraní a vizuálních prvků
+## 2.1 Soubor `drawable`
+Zde budou zobrazeny všechny nově vytvořené obrázky. Vytvořte v tomto souboru vždy nový .xml soubor a pojmenujte ho stejně jako je název následujících podkapitol. Následně do něj vložte kód pod jednotlivými podkapitolami.
 
-# Návrh uživatelského rozhraní a vizuálních prvků
+### 2.1.1 `baseline_add_box_24.xml`
+Vektorový obrázek použitý pro přidávání nových receptů.
+```
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="24dp" android:tint="#27C1B0" android:viewportHeight="24" android:viewportWidth="24" android:width="24dp">
+
+    <path android:fillColor="@android:color/white" android:pathData="M19,3L5,3c-1.11,0 -2,0.9 -2,2v14c0,1.1 0.89,2 2,2h14c1.1,0 2,-0.9 2,-2L21,5c0,-1.1 -0.9,-2 -2,-2zM17,13h-4v4h-2v-4L7,13v-2h4L11,7h2v4h4v2z"/>
+
+</vector>
+```
+
+### 2.1.2 `baseline_delete_box_24.xml`
+Vektorový obrázek použitý pro mazání receptů.
+```
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="24dp" android:tint="#F10721" android:viewportHeight="24" android:viewportWidth="24" android:width="24dp">
+
+    <path android:fillColor="@android:color/white" android:pathData="M6,19c0,1.1 0.9,2 2,2h8c1.1,0 2,-0.9 2,-2V7H6v12zM19,4h-3.5l-1,-1h-5l-1,1H5v2h14V4z"/>
+
+</vector>
+```
+
+### 2.1.3 `baseline_edit_box_24.xml`
+Vektorový obrázek použitý pro úpravu receptů.
+```
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="24dp" android:tint="#9B07F1" android:viewportHeight="24" android:viewportWidth="24" android:width="24dp">
+
+    <path android:fillColor="@android:color/white" android:pathData="M3,17.25V21h3.75L17.81,9.94l-3.75,-3.75L3,17.25zM20.71,7.04c0.39,-0.39 0.39,-1.02 0,-1.41l-2.34,-2.34c-0.39,-0.39 -1.02,-0.39 -1.41,0l-1.83,1.83 3.75,3.75 1.83,-1.83z"/>
+
+</vector>
+```
+
+### 2.1.4`baseline_show_box_24.xml`
+Vektorový obrázek použitý pro zobrazení receptů.
+```
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:height="24dp"
+    android:viewportHeight="24"
+    android:viewportWidth="24"
+    android:width="24dp"
+    android:tint="#00AF07">
+
+    <!-- Outer Eye Path -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M12,3C5.5,3 1,12 1,12s4.5,9 11,9 11,-9 11,-9 -4.5,-9 -11,-9zm0,15.5c-5,0 -9,-4.03 -9,-6.5s4,-6.5 9,-6.5 9,4.03 9,6.5 -4,6.5 -9,6.5z" />
+
+    <!-- Inner Eye (Pupil) -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M12,9a3,3 0 1,1 0,6 3,3 0 0,1 0,-6z" />
+
+</vector>
+```
+
+### 2.1.5 `custom_spinner_arrow.xml`
+Vektorový obrázek použitý jako šipka pro spinner.
+```
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#000000"
+        android:pathData="M7 10l5 5 5-5z"/>
+</vector>
+```
+
+### 2.1.6 `custom_spinner_background.xml`
+Vektorový obrázek použitý jako pozadí pro spinner.
+```
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFF" />
+            <stroke android:width="1dp" android:color="#000000" />
+        </shape>
+    </item>
+    <item
+        android:gravity="end"
+        android:right="8dp"
+        android:drawable="@drawable/custom_spinner_arrow" />
+</layer-list>
+```
+
+## 2.2 Soubor `values`
+### 2.2.1 Přidání nových barev do souboru `colors.xml`
+### 2.2.2 Přidání stringu do souboru `strings.xml`
+### 2.2.3 Vytvoření nového stylu pro action bar
+
 
 # Vytvoření databáze
 
