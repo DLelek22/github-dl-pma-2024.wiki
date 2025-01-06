@@ -286,12 +286,615 @@ app:tint="@color/white" />
 </RelativeLayout>
 ```
 ### 2.3.2 Vyskakovací okno při přidávání receptu `dialog_add_note.xml`
+V souboru `layout` vytvořte nový .xml soubor nazvaný `dialog_add_note`. Tento layout bude sloužit jako vyskakovací okno pro přidávání nových receptů. Vložte do něj následující kód:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+    <!-- Label pro Spinner -->
+    <TextView
+        android:id="@+id/labelCategory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Kategorie"
+        android:textSize="14sp"
+        android:textColor="@color/primaryTextColor"
+        android:layout_marginTop="12dp" />
+
+    <!-- Spinner pro výběr kategorie -->
+    <Spinner
+        android:id="@+id/spinnerCategory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:spinnerMode="dropdown" />
+
+    <EditText
+        android:id="@+id/editTextTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Název pokrmu" />
+
+    <EditText
+        android:id="@+id/editTextContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ingredience"
+        android:layout_marginTop="8dp" />
+
+    <EditText
+        android:id="@+id/editTextRecipe"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ingredience"
+        android:layout_marginTop="8dp" />
+</LinearLayout>
+```
+
 ### 2.3.4 Vyskakovací okno při zobrazení receptu `dialog_show_note.xml`
+V souboru `layout` vytvořte nový .xml soubor nazvaný `dialog_show_note`.Toto vyskakovací okno pro zobrazení bude vypadat podobně jako `dialog_add_note`, s menším rozdílem, že zde nebude uživateli umožněno zadávat text. Pole jsou navíc i lehce zpřeházena pro lepší přehlednost. Vložte následující kód do nově vytvořeného souboru:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/spinnerCategory"
+        android:layout_width="match_parent"
+        android:hint="Kategorie"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:spinnerMode="dropdown"
+        android:textColor="@color/black"/>
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/tvIngredience"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ingredience"
+        android:layout_weight="2"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:id="@+id/tvRecept"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Postup přípravy"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp" />
+</LinearLayout>
+</LinearLayout>
+```
 ### 2.3.5 Vzhled náhledu receptu v seznamu `item_note.xml`
+V souboru `layout` vytvořte nový .xml soubor nazvaný `item_note`. Tento layout bude sloužit jako pole, kterým se vyplní seznam receptů v hlavním layoutu `activity_main.xml`. Vložte do vytvořeného souboru následující kód:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_marginVertical="8dp"
+    android:padding="16dp"
+    app:cardElevation="4dp"
+    app:cardBackgroundColor="@color/cardBackgroundColor">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="10dp">
+
+        <TextView
+            android:id="@+id/note_category"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Kategorie"
+            android:textColor="@color/secondaryTextColor"
+            android:textSize="12sp"
+            android:layout_marginTop="4dp" />
+
+        <TextView
+            android:id="@+id/note_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Název Poznámky"
+            android:textColor="@color/primaryTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/note_content_preview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Úryvek obsahu ingrediencí"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:textColor="@color/secondaryTextColor"
+            android:textSize="14sp"
+            android:layout_marginTop="4dp" />
+
+        <TextView
+            android:id="@+id/note_recipe_preview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Úryvek obsahu receptu"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:textColor="@color/secondaryTextColor"
+            android:textSize="14sp"
+            android:layout_marginTop="4dp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="right">
+        <!-- Ikonka pro editaci -->
+        <ImageView
+            android:id="@+id/icon_show"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:src="@drawable/baseline_show_24"
+            android:contentDescription="Zobrazit recept" />
+        <!-- Ikonka pro editaci -->
+        <ImageView
+            android:id="@+id/icon_edit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:src="@drawable/baseline_edit_24"
+            android:contentDescription="Upravit recept" />
+        <!-- Ikonka pro mazání -->
+        <ImageView
+            android:id="@+id/icon_delete"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:src="@drawable/baseline_delete_24"
+            android:contentDescription="Smazat recept" />
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>
+```
+
+# 3 Vytvoření ROOM databáze
+Room je knihovna pro práci s relačními databázemi v Android aplikacích, která je součástí Android Jetpack. Poskytuje snadný způsob, jak ukládat a spravovat strukturovaná data, a zároveň zajišťuje kompatibilitu s SQL dotazy. Vytvoření Room databáze zahrnuje definování entit, přístupových objektů (DAO) a databázové třídy, což umožňuje efektivní manipulaci s daty a jejich uchování i po zavření aplikace.
+
+**!!! Na úrovni `MainActivity.kt` založte nový soubor: New -> Kotlin Class/File. Postupně vytvořte stejným způsobem následující soubory:**
+Category, CategoryDao, Note, NoteAdapter, NoteDao, NoteHubDatabase, NoteHubDatabaseInstance, NoteTagCrossRef, NoteTagDao, Tag, TagDao
+
+## 3.1 Entity
+Entity jsou základní třídy, které definují strukturu tabulek v databázi. Každá entita reprezentuje jednu tabulku s definovanými sloupci a primárními klíči.
+### 3.1.1 `Category`
+Reprezentuje tabulku "Kategorie" v databázi. Obsahuje sloupce (atributy), které popisují jednotlivé kategorie poznámek, např. id, name.
+Kompletní kód:
+```
+package com.example.myapp017asemestralniprojekt
+
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "category_table")
+
+data class Category(
+    @PrimaryKey(autoGenerate = true) val id: Int = 0,  // Automaticky generované ID kategorie
+    val name: String  // Název kategorie
+)
+```
+### 3.1.2 `Note`
+Reprezentuje tabulku "Poznámky". Obsahuje informace o poznámkách, jako je id, title, content, a případně odkaz na kategorii.
+Kompletní kód:
+```
+package com.example.myapp017asemestralniprojekt
+
+import android.icu.text.CaseMap.Title
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "note_table")
+
+data class Note(
+    @PrimaryKey(autoGenerate = true) val id: Int = 0,  // ID poznámky, automaticky generované
+    val title: String,  // Název poznámky
+    val content: String,  // Obsah poznámky
+    val categoryId: Int? = null,  // Volitelný odkaz na kategorii
+    val recipe: String //Recept
+)
+
+```
+
+### 3.1.3 `Tag`
+Reprezentuje tabulku "Štítky". Obsahuje atributy jako id a name pro správu štítků, které lze přiřadit poznámkám.
+Kompletní kód:
+```
+package com.example.myapp017asemestralniprojekt
+
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "tag_table")
+data class Tag(
+    @PrimaryKey(autoGenerate = true) val id: Int = 0,  // Automaticky generované ID štítku
+    val name: String  // Název štítku
+)
+```
+### 3.1.4 `NoteTagCrossRef`
+Slouží jako spojovací tabulka pro mnoho-na-mnoho vztah mezi tabulkami Note a Tag.
+Kompletní kód:
+```
+package com.example.myapp017asemestralniprojekt
+
+import androidx.room.Entity
+
+@Entity(tableName = "note_tag_cross_ref", primaryKeys = ["noteId", "tagId"])
+
+data class NoteTagCrossRef(
+    val noteId: Int,  // ID poznámky
+    val tagId: Int    // ID štítku
+)
+```
+
+## 3.2 DAO (Data Acess Object)
+DAO (Data Access Object) poskytuje metody pro komunikaci mezi aplikací a databází. Umožňuje snadno provádět operace CRUD (Create, Read, Update, Delete) nad konkrétními tabulkami.
+### 3.2.1 `CategoryDao`
+Obsahuje metody pro práci s tabulkou Category, jako je vkládání, mazání nebo dotazy na všechny kategorie.
+Kompletní kód:
+```
+package com.example.myapp017asemestralniprojekt
 
 
-# Vytvoření databáze
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
+import androidx.room.Delete
+import kotlinx.coroutines.flow.Flow
 
-# Logika aplikace
+@Dao
+interface CategoryDao {
+
+    // Vloží novou kategorii do databáze
+    @Insert
+    suspend fun insert(category: Category)
+
+    // Aktualizuje existující kategorii
+    @Update
+    suspend fun update(category: Category)
+
+    // Smaže zadanou kategorii
+    @Delete
+    suspend fun delete(category: Category)
+
+    // Načte všechny kategorie a vrátí je jako Flow
+    @Query("SELECT * FROM category_table ORDER BY name ASC")
+    fun getAllCategories(): Flow<List<Category>>
+
+    // Najde kategorii podle jejího názvu
+    @Query("SELECT * FROM category_table WHERE name = :name LIMIT 1")
+    suspend fun getCategoryByName(name: String): Category?
+
+    // Najde kategorii podle ID
+    @Query("SELECT * FROM category_table WHERE id = :categoryId LIMIT 1")
+    suspend fun getCategoryById(categoryId: Int): Category?
+
+}
+```
+### 3.2.2 `NoteDao`
+Poskytuje metody pro práci s tabulkou Note, jako je vkládání poznámek, aktualizace, mazání nebo hledání podle názvu.
+Kompletní kód:
+```
+package com.example.myapp017asemestralniprojekt
+
+import androidx.room.Dao
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
+
+
+@Dao
+interface NoteDao {
+
+    // Vloží novou poznámku do databáze
+    @Insert
+    suspend fun insert(note: Note)
+
+    // Aktualizuje existující poznámku
+    @Update
+    suspend fun update(note: Note)
+
+    // Smaže zadanou poznámku
+    @Delete
+    suspend fun delete(note: Note)
+
+    // Načte všechny poznámky a vrátí je jako Flow, které umožňuje pozorování změn
+    @Query("SELECT * FROM note_table ORDER BY id DESC")
+    fun getAllNotes(): Flow<List<Note>>
+
+    @Query("SELECT * FROM note_table WHERE categoryId = :categoryId")
+    fun getNotesByCategoryId(categoryId: Int): Flow<List<Note>>
+
+}
+```
+### 3.2.3 `TagDao`
+Umožňuje správu tabulky Tag, např. přidání nových štítků nebo vyhledávání existujících.
+Kompletní kód:
+```
+package com.example.myapp017asemestralniprojekt
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
+import androidx.room.Delete
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface TagDao {
+
+    // Vloží nový štítek do databáze
+    @Insert
+    suspend fun insert(tag: Tag)
+
+    // Aktualizuje existující štítek
+    @Update
+    suspend fun update(tag: Tag)
+
+    // Smaže zadaný štítek
+    @Delete
+    suspend fun delete(tag: Tag)
+
+    // Načte všechny štítky a vrátí je jako Flow
+    @Query("SELECT * FROM tag_table ORDER BY name ASC")
+    fun getAllTags(): Flow<List<Tag>>
+}
+```
+### 3.2.4 `NoteTagDao`
+Obsahuje metody pro práci se spojovací tabulkou NoteTagCrossRef, což umožňuje přiřazovat štítky k poznámkám a naopak.
+Kompletní kód:
+```
+package com.example.myapp017asemestralniprojekt
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Transaction
+import kotlinx.coroutines.flow.Flow
+@Dao
+interface NoteTagDao {
+    // Vloží vazbu mezi poznámkou a štítkem
+    @Insert
+    suspend fun insert(noteTagCrossRef: NoteTagCrossRef)
+    // Načte všechny štítky přidružené k určité poznámce
+    @Transaction
+    @Query("SELECT * FROM tag_table INNER JOIN note_tag_cross_ref ON tag_table.id = note_tag_cross_ref.tagId WHERE note_tag_cross_ref.noteId = :noteId")
+    fun getTagsForNote(noteId: Int): Flow<List<Tag>>
+    // Načte všechny poznámky přidružené k určitému štítku
+    @Transaction
+    @Query("SELECT * FROM note_table INNER JOIN note_tag_cross_ref ON note_table.id = note_tag_cross_ref.noteId WHERE note_tag_cross_ref.tagId = :tagId")
+    fun getNotesForTag(tagId: Int): Flow<List<Note>>
+}
+```
+
+## 3.3 Databáze
+Hlavní třída databáze slouží jako centrální bod pro všechny entity a DAO. Pro správu její instance se obvykle používá návrhový vzor Singleton.
+### 3.3.1 `NoteHubDatabase`
+Hlavní třída databáze, která spojuje všechny entity a DAO. Je anotovaná jako @Database a definuje přístupové objekty pro všechny tabulky.
+Kompletní kód:
+```
+package com.example.myapp017asemestralniprojekt
+
+import androidx.room.Database
+import androidx.room.RoomDatabase
+
+//@Database(
+//    entities = [Note::class, Category::class, Tag::class, NoteTagCrossRef::class],
+//    version = 1,
+//    exportSchema = false
+//)
+@Database(
+    entities = [Note::class, Category::class, Tag::class, NoteTagCrossRef::class],
+    version = 2, // Updated version number
+    exportSchema = false
+    )
+
+abstract class NoteHubDatabase : RoomDatabase() {
+
+    abstract fun noteDao(): NoteDao
+    abstract fun categoryDao(): CategoryDao
+    abstract fun tagDao(): TagDao
+    abstract fun noteTagDao(): NoteTagDao
+    
+}
+
+```
+### 3.3.2 `NoteHubDatabaseInstance`
+Singleton třída pro správu instance databáze. Zajišťuje, že aplikace používá pouze jednu instanci databáze, což je efektivní a bezpečné.
+Kompletní kód:
+```
+package com.example.myapp017asemestralniprojekt
+
+import android.content.Context
+import androidx.room.Room
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
+
+object NoteHubDatabaseInstance {
+
+    // Lazy inicializace instance databáze
+    @Volatile
+    private var INSTANCE: NoteHubDatabase? = null
+    private val MIGRATION_1_2 = object : Migration(1, 2) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            // Add the new column "recipe" to the table
+            database.execSQL("ALTER TABLE note_table ADD COLUMN recipe TEXT NOT NULL DEFAULT ''")
+        }
+    }
+
+    // Funkce pro získání instance databáze
+    fun getDatabase(context: Context): NoteHubDatabase {
+        // Pokud je instance null, inicializuje ji
+        return INSTANCE ?: synchronized(this) {
+            val instance = Room.databaseBuilder(
+                context.applicationContext,
+                NoteHubDatabase::class.java,
+                "notehub_database"
+            )   .addMigrations(MIGRATION_1_2) // Add the migration here
+                .build()
+            INSTANCE = instance
+            instance
+        }
+    }
+
+}
+
+
+```
+
+## 3.4 Adaptér
+Adaptér zprostředkovává data z databáze do uživatelského rozhraní, což usnadňuje práci s velkým množstvím dat v seznamových komponentách, jako je RecyclerView.
+### 3.4.1 `NoteAdapter`
+Slouží jako most mezi daty (poznámkami) a uživatelským rozhraním. Zajišťuje zobrazení poznámek v komponentách jako je RecyclerView.
+Kompletní kód:
+```
+package com.example.myapp017asemestralniprojekt
+
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.appcompat.app.AlertDialog
+import androidx.lifecycle.LifecycleCoroutineScope
+import androidx.recyclerview.widget.RecyclerView
+import com.example.myapp017asemestralniprojekt.databinding.ItemNoteBinding
+import kotlinx.coroutines.launch
+
+class NoteAdapter(
+    private val notes: List<Note>,
+    private val onDeleteClick: (Note) -> Unit,  // Funkce pro mazání poznámky
+    private val onEditClick: (Note) -> Unit,    // Funkce pro editaci poznámky
+    private val onShowClick: (Note) -> Unit,    // Funkce pro zobrazení poznámky
+    private val lifecycleScope: LifecycleCoroutineScope,  // Přidán lifecycleScope
+    private val database: NoteHubDatabase  // Přidána instance databáze
+) : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NoteViewHolder {
+        val binding = ItemNoteBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return NoteViewHolder(binding)
+    }
+
+    override fun getItemCount() = notes.size
+
+    override fun onBindViewHolder(holder: NoteViewHolder, position: Int) {
+        val note = notes[position]
+        holder.bind(note)
+    }
+
+    inner class NoteViewHolder(private val binding: ItemNoteBinding) : RecyclerView.ViewHolder(binding.root) {
+
+        fun bind(note: Note) {
+            binding.noteTitle.text = note.title
+            binding.noteContentPreview.text = note.content
+            binding.noteRecipePreview.text = note.recipe
+
+            // Ověření, zda categoryId není null
+            val categoryId = note.categoryId
+            if (categoryId != null) {
+                lifecycleScope.launch {
+                    val category = database.categoryDao().getCategoryById(categoryId)
+                    if (category != null) {
+                        binding.noteCategory.text = category.name  // Zobrazíme název kategorie
+                    } else {
+                        binding.noteCategory.text = "Neznámá kategorie"
+                    }
+                }
+            } else {
+                binding.noteCategory.text = "Bez kategorie"  // Pokud není přiřazena žádná kategorie
+            }
+
+            // Kliknutí na ikonu pro mazání
+            binding.iconDelete.setOnClickListener {
+                AlertDialog.Builder(itemView.context)
+                    .setTitle("Smazat recept")
+                    .setMessage("Opravdu chcete tento recept smazat?")
+                    .setPositiveButton("Ano") { _, _ ->
+                        onDeleteClick(note)  // Vyvolání funkce pro mazání poznámky
+                    }
+                    .setNegativeButton("Ne", null)
+                    .show()
+            }
+
+            // Kliknutí na ikonu pro editaci
+            binding.iconEdit.setOnClickListener {
+                onEditClick(note)  // Vyvolání funkce pro editaci poznámky
+            }
+
+            binding.iconShow.setOnClickListener {
+                onShowClick(note)  // Vyvolání funkce pro zobrazení poznámky
+            }
+
+
+        }
+    }
+}
+```
+
+# 4 Logika aplikace
+Hlavní logika bude ležet uvnitř souboru `MainActivity.kt`.
+## 4.1 Importy
+Zde jsou vypsány všechny nutné importy pro fungování aplikace:
+```
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.os.Bundle
+import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.example.myapp017asemestralniprojekt.databinding.ActivityMainBinding
+import androidx.recyclerview.widget.LinearLayoutManager
+import android.widget.EditText
+import android.widget.Spinner
+import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
+import androidx.lifecycle.lifecycleScope
+import androidx.room.Room
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+```
+## 4.2 Funkce
+V této kapitole jsou sepsány všechny použité funkce v rámci projektu.
+### 4.2.1 `showAddNoteDialog`
+### 4.2.2 `addNoteToDatabase`
+### 4.2.3 `loadNotes`
+### 4.2.4 `deleteNote`
+### 4.2.5 `showNote`
+### 4.2.6 `insertSampleNotes`
+### 4.2.7 `editNote`
+### 4.2.8 `insertDefaultCategories`
+### 4.2.9 `insertDefaultTags`
+### 4.2.10 `setupUI`
+### 4.2.11 `setupFilterSpinner`
+### 4.2.12 `setupSortButtons`
+## 4.3 Hlavní funkce `onCreate`
+## 4.4 Revize celého souboru `MainActivity.kt`
+
+
 
 
