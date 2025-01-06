@@ -162,8 +162,132 @@ Vektorový obrázek použitý jako pozadí pro spinner.
 
 ## 2.2 Soubor `values`
 ### 2.2.1 Přidání nových barev do souboru `colors.xml`
+Nové barvy jsou následující:
+```
+    <color name="primaryColor">#6200EE</color>
+    <color name="secondaryColor">#03DAC5</color>
+    <color name="cardBackgroundColor">#FFFFFF</color>
+    <color name="primaryTextColor">#000000</color>
+    <color name="secondaryTextColor">#757575</color>
+    <color name="background">#EEEBFF</color>
+    <color name="ActionBar">#242424</color>
+```
 ### 2.2.2 Přidání stringu do souboru `strings.xml`
+Nový string pro název na action baru je následující:
+```
+    <string name="action_bar_title">Recepty</string>
+```
 ### 2.2.3 Vytvoření nového stylu pro action bar
+Pro vlastní vzhled action baru je možné upravit stávající, nebo vytvořit vlastní. Pro vytvoření vlastního si vytvořte nový .xml soubor s názvem `styles` ve složce `values` a vložte do něj následující kód:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MyApp" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <item name="colorPrimary">#6200EE</item> <!-- Action Bar color -->
+        <item name="colorPrimaryVariant">#3700B3</item> <!-- Darker shade -->
+        <item name="colorOnPrimary">#FFFFFF</item> <!-- Text color -->
+    </style>
+</resources>
+```
+
+## 2.3 Layouty a uživatelské rozhraní
+### 2.3.1 Hlavní uživatelské rozhraní `activity_main.xml`
+Zde je hlavní uživatelský prostor, kde se bude nacházet vyskakovací seznam pro volbu kategorií (spinner), tlačítko pro třízení podle názvu a hlavně seznam jednotlivých receptů.
+
+Layout je rozdělen na 2 půlky, aby byl docílen pocit "rozdělení". Celý kód je zaobalen pomocí `<RelativeLayout`.
+```
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+// pokračování kódu
+```
+Dále je horní část, ve které se nachází spinner a tlačítko:
+```
+    <RelativeLayout
+        android:id="@+id/top_half_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="@color/ActionBar"
+        android:layout_alignParentTop="true">
+
+        <!-- Spinner pro filtrování podle kategorie -->
+        <Spinner
+            android:id="@+id/spinnerFilterCategory"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_alignParentTop="true"
+
+            android:layout_marginLeft="20dp"
+            android:layout_marginTop="13dp"
+            android:layout_marginRight="16dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/custom_spinner_background"
+            android:popupBackground="@color/white"
+            android:textColor="@color/black"
+            android:layout_toStartOf="@+id/btnSortByName"/>
+
+        <!-- Tlačítko pro řazení podle názvu -->
+        <Button
+            android:id="@+id/btnSortByName"
+            android:layout_width="wrap_content"
+            android:layout_height="45dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginRight="16dp"
+            android:backgroundTint="@color/primaryColor"
+            android:layout_marginTop="10dp"
+            android:textSize="18dp"
+            android:text="Řadit podle názvu" />
+
+    </RelativeLayout>
+```
+V druhé části se nachází skrolovací seznam s jednotlivými položkami, tyto položky se následně vyplní náhledy receptů, pokud nějaké budou přidány uživatelem. Vzhledově bude vyplněno podle kapitoly 2.3.5.
+```
+    <!-- Replace RelativeLayout with NestedScrollView -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/bottom_part"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/top_half_layout"
+        android:layout_marginBottom="56dp"
+        android:fillViewport="true"
+        android:background="@color/background">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- RecyclerView pro seznam poznámek -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp" />
+
+    </RelativeLayout>
+</androidx.core.widget.NestedScrollView>
+```
+Nakonec ještě do spodní části přidáme tlačítko pro přidávání receptů:
+```
+    <!-- Floating Action Button remains outside the scroll -->
+<com.google.android.material.floatingactionbutton.FloatingActionButton
+android:id="@+id/fabAddNote"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_alignParentBottom="true"
+android:layout_alignParentEnd="true"
+android:layout_margin="16dp"
+android:contentDescription="Přidat poznámku"
+android:src="@drawable/baseline_add_box_24"
+app:backgroundTint="@color/primaryColor"
+app:tint="@color/white" />
+</RelativeLayout>
+```
+### 2.3.2 Vyskakovací okno při přidávání receptu `dialog_add_note.xml`
+### 2.3.4 Vyskakovací okno při zobrazení receptu `dialog_show_note.xml`
+### 2.3.5 Vzhled náhledu receptu v seznamu `item_note.xml`
 
 
 # Vytvoření databáze
